@@ -94,7 +94,7 @@
 
         /* --- Typography & Spacing --- */
         .section-wrapper {
-            margin-bottom: 80px; /* Letting design breathe */
+            margin-bottom: 80px;
         }
 
         .section-title {
@@ -156,7 +156,7 @@
 
         .feature-card {
             background: #f8f9fa;
-            padding: 30px; /* Equal padding for alignment */
+            padding: 30px;
             border-left: 4px solid var(--primary);
             border-radius: 10px;
             transition: transform 0.3s, box-shadow 0.3s;
@@ -188,6 +188,99 @@
             color: var(--primary);
             margin-bottom: 5px;
         }
+
+        /* --- Developer Profile Card --- */
+        .developer-card {
+            background: white;
+            padding: 40px;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            max-width: 600px;
+            margin: 0 auto;
+            border-top: 5px solid var(--primary);
+        }
+
+        .dev-avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: var(--primary-dark);
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin-bottom: 20px;
+            box-shadow: 0 6px 15px rgba(13, 59, 102, 0.2);
+        }
+
+        .dev-name {
+            font-size: 1.8rem;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        .dev-title {
+            font-size: 1rem;
+            color: var(--gray);
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .dev-contacts {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            width: 100%;
+            margin-bottom: 25px;
+        }
+
+        .dev-contact-item {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            color: #444;
+        }
+
+        .dev-contact-item i {
+            color: var(--primary);
+            font-size: 1.1rem;
+            width: 20px;
+        }
+
+        .dev-social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .dev-social-btn {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .dev-social-btn:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+        }
+
+        .btn-telegram { background: #0088cc; }
+        .btn-youtube { background: #ff0000; }
+        .btn-tiktok { background: #000000; }
+        .btn-email { background: var(--primary); }
 
         /* --- Carousel Section --- */
         .carousel-wrapper {
@@ -471,6 +564,46 @@
             </div>
         </div>
 
+        <!-- System Developer Section -->
+        <div class="section-wrapper">
+            <h2 class="section-title">ስለ አልሚው (Developer Info)</h2>
+            <div class="section-subtitle">System Architect & Developer</div>
+
+            <div class="developer-card">
+                <div class="dev-avatar">
+                    <i class="fas fa-user-code"></i>
+                </div>
+                <h3 class="dev-name">የቆየ አየዞበል (Yekoye Ayzobel)</h3>
+                <div class="dev-title">Lead Developer & System Architect</div>
+
+                <div class="dev-contacts">
+                    <div class="dev-contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>yekoyeayzobel@gmail.com</span>
+                    </div>
+                    <div class="dev-contact-item">
+                        <i class="fas fa-phone-alt"></i>
+                        <span>+251 900 000 000</span>
+                    </div>
+                </div>
+
+                <div class="dev-social-links">
+                    <a href="https://t.me/yekoyeayzobel" target="_blank" class="dev-social-btn btn-telegram" title="Telegram">
+                        <i class="fab fa-telegram-plane"></i>
+                    </a>
+                    <a href="https://youtube.com/@yekoyeayzobel" target="_blank" class="dev-social-btn btn-youtube" title="YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://tiktok.com/@yekoyeayzobel" target="_blank" class="dev-social-btn btn-tiktok" title="TikTok">
+                        <i class="fab fa-tiktok"></i>
+                    </a>
+                    <a href="mailto:yekoyeayzobel@gmail.com" class="dev-social-btn btn-email" title="Email">
+                        <i class="fas fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
         <!-- DMU Carousel Section -->
         <div class="section-wrapper">
             <h2 class="section-title">ስለ ደብረ ማርቆስ ዩኒቨርሲቲ (DMU)</h2>
@@ -562,9 +695,9 @@
                 <p>Debre Markos University IT Students Platform. A dedicated space to showcase talents, connect with peers, and explore professional opportunities.</p>
                 <div class="footer-socials">
                     <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
-                    <a href="#" style="background: #ff0000;"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="#" style="background: #000000;"><i class="fa-brands fa-tiktok"></i></a>
+                    <a href="https://t.me/yekoyeayzobel" target="_blank"><i class="fa-brands fa-telegram"></i></a>
+                    <a href="https://youtube.com/@yekoyeayzobel" target="_blank" style="background: #ff0000;"><i class="fa-brands fa-youtube"></i></a>
+                    <a href="https://tiktok.com/@yekoyeayzobel" target="_blank" style="background: #000000;"><i class="fa-brands fa-tiktok"></i></a>
                 </div>
             </div>
             <div class="footer-col">
@@ -589,8 +722,8 @@
                 <h4>Contact Info</h4>
                 <ul>
                     <li><i class="fa-solid fa-location-dot"></i> Debre Markos University, Ethiopia</li>
-                    <li><i class="fa-solid fa-envelope"></i> it.hub@dmu.edu.et</li>
-                    <li><i class="fa-solid fa-phone"></i> +251 587 000000</li>
+                    <li><i class="fa-solid fa-envelope"></i> yekoyeayzobel@gmail.com</li>
+                    <li><i class="fa-solid fa-phone"></i> +251 900 000 000</li>
                 </ul>
             </div>
         </div>
