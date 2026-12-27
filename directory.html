@@ -1,40 +1,65 @@
+
 <!DOCTYPE html>
-<html lang="am">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Student Directory - DMU IT Students Hub</title>
-    <!-- Google Fonts & FontAwesome -->
+
+    <meta name="description" content="DMU IT Students Hub - Professional student directory for Debre Markos University Information Technology students.">
+    <meta name="author" content="DMU IT Students Hub">
+
+    <title>Student Directory | DMU IT Students Hub</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
     <style>
+        /* =========================================
+           1. GLOBAL VARIABLES
+        ========================================= */
+
         :root {
             --primary: #0d3b66;
             --secondary: #1f5f8b;
             --accent: #f4d35e;
             --dark: #05223f;
-            
-            /* Light Mode Defaults */
-            --bg-color: #f4f7f6;
-            --text-color: #333;
+            --success: #16a34a;
+
+            --bg-color: #f4f7fb;
+            --text-color: #263445;
             --card-bg: #ffffff;
-            --header-bg: rgba(255, 255, 255, 0.9);
-            --border-color: #eee;
+            --header-bg: rgba(255,255,255,0.94);
+            --border-color: #e5eaf0;
             --input-bg: #ffffff;
-            --shadow-color: rgba(0, 0, 0, 0.08);
+            --muted: #718096;
+
+            --shadow-color: rgba(0,0,0,0.08);
+            --card-shadow: 0 8px 28px rgba(13,59,102,0.08);
+
+            --transition: all 0.3s ease;
         }
 
         body.dark-mode {
             --bg-color: #0f172a;
             --text-color: #e2e8f0;
             --card-bg: #1e293b;
-            --header-bg: rgba(15, 23, 42, 0.9);
+            --header-bg: rgba(15,23,42,0.96);
             --border-color: #334155;
-            --input-bg: #0f172a;
-            --shadow-color: rgba(0, 0, 0, 0.4);
-            --dark: #f4f7f6;
+            --input-bg: #162033;
+            --muted: #a0aec0;
+
+            --shadow-color: rgba(0,0,0,0.4);
+            --card-shadow: 0 8px 28px rgba(0,0,0,0.25);
         }
+
+        /* =========================================
+           2. RESET AND GENERAL STYLES
+        ========================================= */
 
         * {
             margin: 0;
@@ -43,539 +68,2130 @@
             font-family: 'Poppins', sans-serif;
         }
 
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            padding-top: 85px; 
-            transition: background-color 0.3s ease, color 0.3s ease;
+        html {
+            scroll-behavior: smooth;
         }
 
-        /* --- Professional Header --- */
+        body {
+            background: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding-top: 85px;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        button {
+            font-family: inherit;
+        }
+
+        /* =========================================
+           3. HEADER
+        ========================================= */
+
         .main-header {
             position: fixed;
-            top: 0; left: 0; width: 100%;
-            background: var(--header-bg);
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            box-shadow: 0 4px 20px var(--shadow-color);
+            top: 0;
+            left: 0;
+            width: 100%;
             z-index: 1000;
+
+            background: var(--header-bg);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+
             border-bottom: 1px solid var(--border-color);
-            transition: background 0.3s ease;
+            box-shadow: 0 4px 20px var(--shadow-color);
         }
 
         .header-container {
             max-width: 1400px;
-            margin: 0 auto;
-            padding: 15px 5%;
+            margin: auto;
+            padding: 13px 5%;
+
             display: flex;
             justify-content: space-between;
             align-items: center;
             gap: 20px;
         }
 
-        .brand-section { display: flex; align-items: center; gap: 15px; }
+        .brand-section {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+        }
+
         .logo-wrapper {
-            display: flex; align-items: center; justify-content: center;
-            background: var(--card-bg); padding: 5px; border-radius: 12px;
-            box-shadow: 0 4px 10px var(--shadow-color);
+            width: 55px;
+            height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 4px 12px var(--shadow-color);
+            overflow: hidden;
         }
-        .dmu-logo { height: 45px; width: auto; object-fit: contain; }
-        .brand-info { display: flex; flex-direction: column; line-height: 1.2; }
+
+        .dmu-logo {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            padding: 4px;
+        }
+
+        .brand-info {
+            display: flex;
+            flex-direction: column;
+            line-height: 1.3;
+        }
+
         .system-title {
-            font-size: 1.3rem; font-weight: 700; color: var(--dark);
-            display: flex; align-items: center; gap: 10px;
+            font-size: 1.18rem;
+            font-weight: 700;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 9px;
         }
-        .dark-mode .system-title { color: #fff; }
-        .dark-mode .univ-subtitle { color: #94a3b8; }
-        .system-title i { color: var(--primary); font-size: 1.2rem; }
-        .univ-subtitle { font-size: 0.8rem; color: var(--gray); font-weight: 500; margin-top: 2px; }
 
-        .main-nav { display: flex; align-items: center; gap: 25px; }
+        .system-title i {
+            color: var(--primary);
+        }
+
+        body.dark-mode .system-title i {
+            color: var(--accent);
+        }
+
+        .univ-subtitle {
+            font-size: 0.72rem;
+            color: var(--muted);
+            margin-top: 3px;
+        }
+
+        /* Navigation */
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 23px;
+        }
+
         .main-nav a {
-            text-decoration: none; color: var(--text-color);
-            font-weight: 600; font-size: 0.95rem;
-            position: relative; transition: color 0.3s ease;
-            display: flex; align-items: center; gap: 6px;
+            position: relative;
+            color: var(--text-color);
+            font-size: 0.88rem;
+            font-weight: 600;
+
+            display: flex;
+            align-items: center;
+            gap: 7px;
+
+            transition: var(--transition);
         }
-        .main-nav a:hover, .main-nav a.active { color: var(--primary); }
-        .dark-mode .main-nav a:hover, .dark-mode .main-nav a.active { color: var(--accent); }
+
+        .main-nav a:hover,
+        .main-nav a.active {
+            color: var(--primary);
+        }
+
+        body.dark-mode .main-nav a:hover,
+        body.dark-mode .main-nav a.active {
+            color: var(--accent);
+        }
+
         .main-nav a::after {
-            content: ''; position: absolute; bottom: -5px; left: 0;
-            width: 0; height: 2px; background: var(--primary); transition: width 0.3s ease;
+            content: "";
+            position: absolute;
+            bottom: -7px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: var(--transition);
         }
-        .main-nav a:hover::after, .main-nav a.active::after { width: 100%; }
 
-        .nav-actions { display: flex; align-items: center; gap: 15px; }
-        .theme-toggle {
-            background: var(--card-bg); border: 1px solid var(--border-color);
-            width: 40px; height: 40px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; color: var(--text-color); font-size: 1.1rem;
-            transition: all 0.3s ease;
+        .main-nav a:hover::after,
+        .main-nav a.active::after {
+            width: 100%;
         }
-        .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
 
-        /* --- Scrolling Image Banner --- */
-        .banner-container {
-            width: 100%; overflow: hidden; background: var(--dark);
-            padding: 15px 0; margin-bottom: 40px;
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 12px;
         }
-        .banner-track {
-            display: flex; gap: 20px; width: max-content;
-            animation: scroll 30s linear infinite;
-        }
-        .banner-track:hover { animation-play-state: paused; }
-        .banner-item {
-            height: 180px; width: 280px; border-radius: 10px;
-            object-fit: cover; filter: brightness(0.8); transition: filter 0.3s;
-        }
-        .banner-item:hover { filter: brightness(1); }
-        @keyframes scroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
 
-        /* --- Container & Page Title --- */
-        .container { max-width: 1200px; margin: 40px auto; padding: 0 20px; }
-        .page-title { text-align: center; font-size: 2.2rem; color: var(--primary); margin-bottom: 5px; }
-        .dark-mode .page-title { color: var(--accent); }
-        .page-subtitle { text-align: center; font-size: 1.05rem; color: var(--text-color); margin-bottom: 30px; opacity: 0.8; }
-        .title-underline { width: 80px; height: 4px; background-color: var(--accent); margin: 8px auto 0; border-radius: 2px; }
+        .theme-toggle,
+        .menu-toggle {
+            width: 42px;
+            height: 42px;
 
-        /* --- Search --- */
-        .search-box { max-width: 500px; margin: 30px auto 40px; position: relative; }
-        .search-box input {
-            width: 100%; padding: 14px 20px 14px 45px;
-            border: 2px solid var(--border-color); border-radius: 30px;
-            font-size: 1rem; outline: none; background: var(--input-bg); color: var(--text-color);
-            transition: border-color 0.3s, box-shadow 0.3s;
-        }
-        .search-box input:focus { border-color: var(--primary); box-shadow: 0 4px 12px rgba(13, 59, 102, 0.15); }
-        .search-box i { position: absolute; left: 18px; top: 50%; transform: translateY(-50%); color: #888; font-size: 1.1rem; }
+            display: flex;
+            align-items: center;
+            justify-content: center;
 
-        /* --- Student Grid & Micro-Animations --- */
-        .student-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 25px; }
-        
-        .student-card {
-            background: var(--card-bg); border-radius: 12px; overflow: hidden;
-            box-shadow: 0 4px 15px var(--shadow-color);
-            text-align: center; border: 1px solid var(--border-color);
+            border: 1px solid var(--border-color);
+            background: var(--card-bg);
+            color: var(--text-color);
+
+            border-radius: 50%;
             cursor: pointer;
-            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.4s ease;
+            font-size: 1.05rem;
+
+            transition: var(--transition);
         }
+
+        .theme-toggle:hover,
+        .menu-toggle:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .menu-toggle {
+            display: none;
+        }
+
+        /* =========================================
+           4. HERO SECTION
+        ========================================= */
+
+        .hero {
+            position: relative;
+            min-height: 300px;
+            padding: 65px 20px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+
+            background:
+                linear-gradient(rgba(5,34,63,0.88), rgba(13,59,102,0.88)),
+                url("https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+            color: white;
+        }
+
+        .hero-content {
+            max-width: 850px;
+        }
+
+        .hero-label {
+            display: inline-block;
+            padding: 7px 16px;
+            margin-bottom: 18px;
+
+            background: rgba(244,211,94,0.17);
+            border: 1px solid rgba(244,211,94,0.5);
+
+            color: var(--accent);
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            letter-spacing: 1px;
+        }
+
+        .hero h1 {
+            font-size: clamp(1.9rem, 4vw, 3rem);
+            font-weight: 800;
+            margin-bottom: 15px;
+        }
+
+        .hero p {
+            font-size: 1rem;
+            color: #e2e8f0;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        /* =========================================
+           5. IMAGE BANNER
+        ========================================= */
+
+        .banner-container {
+            width: 100%;
+            overflow: hidden;
+            background: var(--dark);
+            padding: 17px 0;
+        }
+
+        .banner-track {
+            display: flex;
+            gap: 18px;
+            width: max-content;
+            animation: scrollBanner 35s linear infinite;
+        }
+
+        .banner-track:hover {
+            animation-play-state: paused;
+        }
+
+        .banner-item {
+            width: 250px;
+            height: 145px;
+            object-fit: cover;
+            border-radius: 10px;
+            filter: brightness(0.78);
+            transition: var(--transition);
+        }
+
+        .banner-item:hover {
+            filter: brightness(1);
+            transform: scale(1.03);
+        }
+
+        @keyframes scrollBanner {
+            from {
+                transform: translateX(0);
+            }
+            to {
+                transform: translateX(-50%);
+            }
+        }
+
+        /* =========================================
+           6. MAIN CONTAINER
+        ========================================= */
+
+        .container {
+            max-width: 1250px;
+            margin: 60px auto;
+            padding: 0 25px;
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-heading h2 {
+            font-size: clamp(1.5rem, 3vw, 2.2rem);
+            color: var(--primary);
+            font-weight: 800;
+        }
+
+        body.dark-mode .section-heading h2 {
+            color: var(--accent);
+        }
+
+        .section-heading p {
+            margin-top: 8px;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .title-underline {
+            width: 75px;
+            height: 4px;
+            background: var(--accent);
+            border-radius: 10px;
+            margin: 12px auto 0;
+        }
+
+        /* =========================================
+           7. DIRECTORY STATISTICS
+        ========================================= */
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 35px;
+        }
+
+        .stat-card {
+            background: var(--card-bg);
+            padding: 20px;
+            border: 1px solid var(--border-color);
+            border-radius: 13px;
+
+            display: flex;
+            align-items: center;
+            gap: 15px;
+
+            box-shadow: var(--card-shadow);
+        }
+
+        .stat-icon {
+            width: 48px;
+            height: 48px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(13,59,102,0.1);
+            color: var(--primary);
+            border-radius: 12px;
+            font-size: 1.2rem;
+        }
+
+        body.dark-mode .stat-icon {
+            background: rgba(244,211,94,0.12);
+            color: var(--accent);
+        }
+
+        .stat-info h3 {
+            font-size: 1.35rem;
+            color: var(--text-color);
+        }
+
+        .stat-info p {
+            font-size: 0.78rem;
+            color: var(--muted);
+        }
+
+        /* =========================================
+           8. SEARCH AREA
+        ========================================= */
+
+        .search-area {
+            max-width: 650px;
+            margin: 0 auto 35px;
+        }
+
+        .search-box {
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 16px 55px 16px 50px;
+
+            border: 2px solid var(--border-color);
+            border-radius: 40px;
+
+            outline: none;
+            font-size: 0.92rem;
+
+            color: var(--text-color);
+            background: var(--input-bg);
+
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 5px 18px rgba(13,59,102,0.12);
+        }
+
+        .search-box .search-icon {
+            position: absolute;
+            left: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--muted);
+        }
+
+        .clear-search {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+
+            background: none;
+            border: none;
+            color: var(--muted);
+            cursor: pointer;
+            font-size: 1rem;
+            display: none;
+        }
+
+        .search-result {
+            text-align: center;
+            color: var(--muted);
+            margin-top: 12px;
+            font-size: 0.83rem;
+        }
+
+        /* =========================================
+           9. STUDENT PROFILE CARDS
+        ========================================= */
+
+        .student-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+            gap: 28px;
+        }
+
+        .student-card {
+            position: relative;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            overflow: hidden;
+
+            box-shadow: var(--card-shadow);
+            cursor: pointer;
+
+            transition: transform 0.35s ease, box-shadow 0.35s ease;
+        }
+
         .student-card:hover {
-            transform: translateY(-10px) scale(1.02);
-            box-shadow: 0 15px 30px rgba(13, 59, 102, 0.2);
+            transform: translateY(-9px);
+            box-shadow: 0 18px 35px rgba(13,59,102,0.16);
         }
-        
-        .card-header { background: linear-gradient(135deg, var(--primary), var(--secondary)); height: 80px; position: relative; }
-        .student-img {
-            width: 100px; height: 100px; aspect-ratio: 1 / 1; border-radius: 50%;
-            object-fit: cover; border: 4px solid var(--card-bg);
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
-            position: relative; margin-top: -50px; background-color: var(--card-bg);
-        }
-        .student-body { padding: 15px 20px 25px; }
-        .student-name { font-size: 1.2rem; color: var(--primary); margin-bottom: 2px; }
-        .dark-mode .student-name { color: #fff; }
-        .student-id {
-            display: inline-block; background-color: var(--bg-color); color: var(--primary);
-            font-size: 0.85rem; font-weight: 600; padding: 3px 12px;
-            border-radius: 15px; margin-bottom: 15px; border: 1px solid var(--border-color);
-        }
-        .student-info-list { text-align: left; border-top: 1px solid var(--border-color); padding-top: 15px; }
-        .info-row { display: flex; align-items: center; font-size: 0.9rem; color: var(--text-color); margin-bottom: 10px; word-break: break-all; }
-        .info-row i { width: 25px; color: var(--primary); font-size: 1rem; flex-shrink: 0; }
-        .dark-mode .info-row i { color: var(--accent); }
 
-        /* --- Profile Modal --- */
-        .modal-overlay {
-            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: rgba(0,0,0,0.7); backdrop-filter: blur(5px);
-            display: none; justify-content: center; align-items: center; z-index: 2000; padding: 20px;
-        }
-        .modal-overlay.active { display: flex; }
-        .modal-content {
-            background: var(--card-bg); width: 100%; max-width: 900px;
-            max-height: 90vh; overflow-y: auto; border-radius: 20px;
-            animation: slideUp 0.4s ease;
-        }
-        @keyframes slideUp { from { transform: translateY(50px); opacity: 0; } to { transform: translateY(0); opacity: 1; } }
-        
-        .modal-header {
+        .card-header {
+            height: 105px;
             background: linear-gradient(135deg, var(--primary), var(--secondary));
-            height: 150px; position: relative; border-radius: 20px 20px 0 0;
+            position: relative;
         }
-        .close-modal {
-            position: absolute; top: 20px; right: 20px; background: rgba(255,255,255,0.2);
-            color: white; width: 35px; height: 35px; border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            cursor: pointer; font-size: 1.2rem; transition: 0.3s;
-        }
-        .close-modal:hover { background: #ef4444; transform: rotate(90deg); }
-        
-        .modal-body { padding: 0 40px 40px; display: grid; grid-template-columns: 1fr 2fr; gap: 40px; }
-        
-        .modal-left { margin-top: -60px; text-align: center; }
-        .modal-img {
-            width: 120px; height: 120px; border-radius: 50%; object-fit: cover;
-            border: 5px solid var(--card-bg); box-shadow: 0 5px 15px rgba(0,0,0,0.1); margin-bottom: 15px;
-        }
-        .modal-name { font-size: 1.5rem; color: var(--text-color); margin-bottom: 5px; }
-        .modal-id { display: inline-block; background: var(--bg-color); color: var(--primary); padding: 5px 15px; border-radius: 20px; font-size: 0.9rem; margin-bottom: 20px; }
-        
-        .social-row { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
-        .social-row a {
-            width: 40px; height: 40px; background: var(--bg-color); color: var(--primary);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            font-size: 1.1rem; text-decoration: none; border: 1px solid var(--border-color);
-            transition: 0.3s;
-        }
-        .social-row a:hover { background: var(--primary); color: white; transform: translateY(-3px); }
 
-        .qr-box { background: var(--bg-color); padding: 15px; border-radius: 12px; display: inline-block; border: 1px solid var(--border-color); }
-        .qr-box img { width: 120px; height: 120px; }
-        .qr-text { font-size: 0.8rem; color: var(--text-color); margin-top: 10px; opacity: 0.7; }
+        .card-header::after {
+            content: "";
+            position: absolute;
+            width: 130px;
+            height: 130px;
+            border: 20px solid rgba(255,255,255,0.06);
+            border-radius: 50%;
+            right: -25px;
+            top: -45px;
+        }
+
+        .student-img {
+            position: relative;
+            display: block;
+
+            width: 112px;
+            height: 112px;
+            object-fit: cover;
+
+            margin: -58px auto 12px;
+
+            border: 5px solid var(--card-bg);
+            border-radius: 50%;
+
+            background: var(--bg-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .student-body {
+            padding: 8px 23px 25px;
+            text-align: center;
+        }
+
+        .student-name {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 5px;
+        }
+
+        body.dark-mode .student-name {
+            color: #fff;
+        }
+
+        .student-role {
+            color: var(--muted);
+            font-size: 0.82rem;
+            margin-bottom: 13px;
+        }
+
+        .student-id {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 30px;
+
+            background: rgba(13,59,102,0.09);
+            color: var(--primary);
+
+            border: 1px solid var(--border-color);
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        body.dark-mode .student-id {
+            background: rgba(244,211,94,0.12);
+            color: var(--accent);
+        }
+
+        .student-info-list {
+            border-top: 1px solid var(--border-color);
+            margin-top: 20px;
+            padding-top: 17px;
+            text-align: left;
+        }
+
+        .info-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            font-size: 0.83rem;
+            color: var(--text-color);
+            word-break: break-word;
+        }
+
+        .info-row i {
+            width: 20px;
+            color: var(--primary);
+            flex-shrink: 0;
+        }
+
+        body.dark-mode .info-row i {
+            color: var(--accent);
+        }
+
+        .view-profile-btn {
+            display: block;
+            width: 100%;
+            margin-top: 18px;
+            padding: 11px;
+
+            background: var(--primary);
+            color: white;
+
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+
+        .view-profile-btn:hover {
+            background: var(--secondary);
+        }
+
+        /* No Results */
+
+        .no-results {
+            display: none;
+            grid-column: 1 / -1;
+            padding: 45px 20px;
+            text-align: center;
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 14px;
+        }
+
+        .no-results i {
+            font-size: 2.5rem;
+            color: var(--muted);
+            margin-bottom: 15px;
+        }
+
+        .no-results h3 {
+            margin-bottom: 8px;
+        }
+
+        .no-results p {
+            color: var(--muted);
+            font-size: 0.9rem;
+        }
+
+        /* =========================================
+           10. PROFILE MODAL
+        ========================================= */
+
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 2000;
+
+            display: none;
+            justify-content: center;
+            align-items: center;
+
+            padding: 20px;
+
+            background: rgba(0,0,0,0.75);
+            backdrop-filter: blur(6px);
+        }
+
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-content {
+            width: 100%;
+            max-width: 900px;
+            max-height: 90vh;
+            overflow-y: auto;
+
+            background: var(--card-bg);
+            border-radius: 20px;
+
+            animation: modalAppear 0.35s ease;
+        }
+
+        @keyframes modalAppear {
+            from {
+                transform: translateY(35px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .modal-header {
+            height: 150px;
+            position: relative;
+
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 20px 20px 0 0;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 18px;
+            right: 18px;
+
+            width: 40px;
+            height: 40px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: rgba(255,255,255,0.2);
+            color: white;
+
+            border: none;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 1.1rem;
+
+            transition: var(--transition);
+        }
+
+        .close-modal:hover {
+            background: #ef4444;
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 0 35px 35px;
+
+            display: grid;
+            grid-template-columns: 1fr 1.8fr;
+            gap: 35px;
+        }
+
+        .modal-left {
+            text-align: center;
+            margin-top: -60px;
+        }
+
+        .modal-img {
+            width: 125px;
+            height: 125px;
+            object-fit: cover;
+
+            border-radius: 50%;
+            border: 5px solid var(--card-bg);
+            box-shadow: 0 5px 18px rgba(0,0,0,0.15);
+
+            margin-bottom: 12px;
+        }
+
+        .modal-name {
+            font-size: 1.35rem;
+            color: var(--text-color);
+            margin-bottom: 7px;
+        }
+
+        .modal-id {
+            display: inline-block;
+            background: var(--bg-color);
+            color: var(--primary);
+
+            padding: 5px 14px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+        }
+
+        body.dark-mode .modal-id {
+            color: var(--accent);
+        }
+
+        .modal-contact {
+            margin-top: 20px;
+            text-align: left;
+        }
+
+        .modal-contact p {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+
+            font-size: 0.82rem;
+            margin-bottom: 13px;
+            word-break: break-word;
+        }
+
+        .modal-contact i {
+            color: var(--primary);
+            margin-top: 4px;
+        }
+
+        body.dark-mode .modal-contact i {
+            color: var(--accent);
+        }
+
+        .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin: 20px 0;
+        }
+
+        .social-row a {
+            width: 39px;
+            height: 39px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            background: var(--bg-color);
+            color: var(--primary);
+
+            border: 1px solid var(--border-color);
+            border-radius: 50%;
+
+            transition: var(--transition);
+        }
+
+        .social-row a:hover {
+            background: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+        }
+
+        .qr-box {
+            display: inline-block;
+            background: var(--bg-color);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 12px;
+            margin-top: 5px;
+        }
+
+        .qr-box img {
+            width: 115px;
+            height: 115px;
+        }
+
+        .qr-text {
+            font-size: 0.75rem;
+            color: var(--muted);
+            margin-top: 5px;
+        }
 
         .hire-btn {
-            display: block; width: 100%; padding: 12px; margin-top: 20px;
-            background: var(--accent); color: var(--dark); text-align: center;
-            text-decoration: none; font-weight: 700; border-radius: 8px; transition: 0.3s;
+            display: block;
+            padding: 12px;
+            margin-top: 17px;
+
+            background: var(--accent);
+            color: var(--dark);
+
+            border-radius: 8px;
+            font-size: 0.85rem;
+            font-weight: 700;
+
+            transition: var(--transition);
         }
-        .hire-btn:hover { transform: translateY(-2px); box-shadow: 0 5px 15px rgba(244, 211, 94, 0.4); }
 
-        .modal-right { padding-top: 30px; }
-        .modal-section-title { font-size: 1.2rem; color: var(--primary); margin-bottom: 15px; border-bottom: 2px solid var(--border-color); padding-bottom: 10px; }
-        .dark-mode .modal-section-title { color: var(--accent); }
-        .modal-bio { font-size: 0.95rem; color: var(--text-color); margin-bottom: 30px; opacity: 0.9; }
-        
-        .projects-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
-        .project-card { border: 1px solid var(--border-color); border-radius: 10px; overflow: hidden; transition: 0.3s; }
-        .project-card:hover { transform: scale(1.03); box-shadow: 0 5px 15px var(--shadow-color); }
-        .project-card img { width: 100%; height: 100px; object-fit: cover; }
-        .project-info { padding: 10px; }
-        .project-info h4 { font-size: 0.9rem; color: var(--text-color); margin-bottom: 5px; }
-        .project-info a { font-size: 0.8rem; color: var(--primary); text-decoration: none; }
-        .dark-mode .project-info a { color: var(--accent); }
-
-        /* --- Footer --- */
-        footer { background: #05223f; color: #94a3b8; padding: 60px 8% 20px; margin-top: 60px; }
-        .footer-container { display: grid; grid-template-columns: 2fr 1fr 1fr 1.5fr; gap: 40px; margin-bottom: 40px; padding-bottom: 30px; border-bottom: 1px solid #1e293b; }
-        .footer-col h3 { color: #fff; margin-bottom: 20px; font-size: 1.5rem; display: flex; align-items: center; gap: 10px; }
-        .footer-col h4 { color: #fff; margin-bottom: 20px; font-size: 1.1rem; }
-        .footer-col p { font-size: 14px; line-height: 1.6; margin-bottom: 20px; }
-        .footer-col ul { list-style: none; }
-        .footer-col ul li { margin-bottom: 12px; display: flex; align-items: center; gap: 8px; }
-        .footer-col ul li a { color: #94a3b8; text-decoration: none; transition: 0.3s; font-size: 14px; }
-        .footer-col ul li a:hover { color: var(--accent); }
-        .footer-col ul li i { color: var(--primary); width: 16px; }
-        .footer-socials { display: flex; gap: 12px; }
-        .footer-socials a { width: 36px; height: 36px; background: #1e293b; border-radius: 8px; display: flex; align-items: center; justify-content: center; color: #fff; transition: 0.3s; }
-        .footer-socials a:hover { background: var(--primary); transform: translateY(-3px); }
-        .footer-bottom { text-align: center; font-size: 14px; color: #64748b; }
-
-        /* --- Responsive --- */
-        @media (max-width: 992px) {
-            .footer-container { grid-template-columns: 1fr 1fr; }
-            .main-nav { display: none; } 
-            .modal-body { grid-template-columns: 1fr; }
-            .modal-left { margin-top: -40px; }
+        .hire-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(244,211,94,0.3);
         }
-        @media (max-width: 768px) {
-            .header-container { padding: 10px 4%; }
-            .dmu-logo { height: 35px; }
-            .system-title { font-size: 1.1rem; }
-            .footer-container { grid-template-columns: 1fr; text-align: center; }
-            .footer-col ul li { justify-content: center; }
-            .footer-socials { justify-content: center; }
-            .projects-grid { grid-template-columns: 1fr; }
+
+        .modal-right {
+            padding-top: 25px;
+        }
+
+        .modal-section-title {
+            font-size: 1.1rem;
+            color: var(--primary);
+
+            border-bottom: 2px solid var(--border-color);
+            padding-bottom: 10px;
+            margin-bottom: 15px;
+        }
+
+        body.dark-mode .modal-section-title {
+            color: var(--accent);
+        }
+
+        .modal-bio {
+            font-size: 0.9rem;
+            line-height: 1.8;
+            color: var(--text-color);
+            margin-bottom: 30px;
+        }
+
+        .portfolio-placeholder {
+            padding: 25px;
+            text-align: center;
+
+            border: 1px dashed var(--border-color);
+            border-radius: 12px;
+            background: var(--bg-color);
+        }
+
+        .portfolio-placeholder i {
+            font-size: 2rem;
+            color: var(--primary);
+            margin-bottom: 10px;
+        }
+
+        body.dark-mode .portfolio-placeholder i {
+            color: var(--accent);
+        }
+
+        .portfolio-placeholder p {
+            color: var(--muted);
+            font-size: 0.85rem;
+        }
+
+        /* =========================================
+           11. FOOTER
+        ========================================= */
+
+        footer {
+            background: #05223f;
+            color: #94a3b8;
+            padding: 55px 7% 20px;
+            margin-top: 70px;
+        }
+
+        .footer-container {
+            max-width: 1400px;
+            margin: auto;
+
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.4fr;
+            gap: 35px;
+
+            padding-bottom: 35px;
+            border-bottom: 1px solid #1e3b56;
+        }
+
+        .footer-col h3 {
+            color: white;
+            font-size: 1.3rem;
+            margin-bottom: 18px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 18px;
+        }
+
+        .footer-col p {
+            font-size: 0.84rem;
+            line-height: 1.9;
+            margin-bottom: 18px;
+        }
+
+        .footer-col ul {
+            list-style: none;
+        }
+
+        .footer-col ul li {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 12px;
+            font-size: 0.82rem;
+        }
+
+        .footer-col ul li i {
+            color: var(--accent);
+            margin-top: 4px;
+        }
+
+        .footer-col ul li a {
+            color: #94a3b8;
+            transition: var(--transition);
+        }
+
+        .footer-col ul li a:hover {
+            color: var(--accent);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 10px;
+        }
+
+        .footer-socials a {
+            width: 37px;
+            height: 37px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            color: white;
+            background: #1e3b56;
+            border-radius: 8px;
+
+            transition: var(--transition);
+        }
+
+        .footer-socials a:hover {
+            background: var(--secondary);
+            transform: translateY(-4px);
+        }
+
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 22px auto 0;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* =========================================
+           12. RESPONSIVE DESIGN
+        ========================================= */
+
+        @media (max-width: 1050px) {
+            .main-nav {
+                gap: 13px;
+            }
+
+            .main-nav a {
+                font-size: 0.8rem;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 850px) {
+            .menu-toggle {
+                display: flex;
+            }
+
+            .main-nav {
+                position: absolute;
+                top: 82px;
+                left: 0;
+                width: 100%;
+
+                display: none;
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 20px;
+
+                padding: 25px 6%;
+
+                background: var(--card-bg);
+                border-bottom: 1px solid var(--border-color);
+                box-shadow: 0 8px 18px var(--shadow-color);
+            }
+
+            .main-nav.show {
+                display: flex;
+            }
+
+            .main-nav a {
+                font-size: 0.9rem;
+            }
+
+            .modal-body {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-left {
+                margin-top: -55px;
+            }
+
+            .modal-right {
+                padding-top: 0;
+            }
+        }
+
+        @media (max-width: 600px) {
+            body {
+                padding-top: 75px;
+            }
+
+            .header-container {
+                padding: 10px 4%;
+            }
+
+            .logo-wrapper {
+                width: 43px;
+                height: 43px;
+            }
+
+            .system-title {
+                font-size: 0.9rem;
+            }
+
+            .univ-subtitle {
+                font-size: 0.62rem;
+            }
+
+            .theme-toggle,
+            .menu-toggle {
+                width: 36px;
+                height: 36px;
+            }
+
+            .hero {
+                min-height: 250px;
+                padding: 45px 18px;
+            }
+
+            .hero p {
+                font-size: 0.85rem;
+            }
+
+            .container {
+                margin: 40px auto;
+                padding: 0 17px;
+            }
+
+            .stats-container {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .student-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-overlay {
+                padding: 10px;
+            }
+
+            .modal-body {
+                padding: 0 20px 25px;
+            }
+
+            .modal-content {
+                max-height: 95vh;
+            }
+
+            .footer-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+
+            .footer-col ul li {
+                justify-content: center;
+            }
+
+            .footer-socials {
+                justify-content: center;
+            }
+        }
+
+        /* Accessibility: reduced motion */
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                scroll-behavior: auto !important;
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
         }
     </style>
 </head>
+
 <body>
 
-    <!-- Professional Header -->
+    <!-- =========================================
+         HEADER
+    ========================================= -->
+
     <header class="main-header">
         <div class="header-container">
+
             <div class="brand-section">
                 <div class="logo-wrapper">
-                    <img src="image/logo.jpg" alt="DMU Logo" class="dmu-logo">
+                    <img src="image/logo.jpg"
+                         alt="Debre Markos University Logo"
+                         class="dmu-logo"
+                         onerror="this.style.display='none'">
                 </div>
+
                 <div class="brand-info">
-                    <h1 class="system-title"><i class="fa-solid fa-laptop-code"></i> DMU IT Students Hub</h1>
-                    <span class="univ-subtitle">Debre Markos University • Dept. of IT</span>
+                    <h1 class="system-title">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        DMU IT Students Hub
+                    </h1>
+
+                    <span class="univ-subtitle">
+                        Debre Markos University • Department of IT
+                    </span>
                 </div>
             </div>
-            <nav class="main-nav">
-                <a href="index.html"><i class="fa-solid fa-house"></i> Home</a>
-                <a href="directory.html" class="active"><i class="fa-solid fa-users"></i> Directory</a>
-                <a href="about.html"><i class="fa-solid fa-circle-info"></i> About</a>
-                <a href="contact.html"><i class="fa-solid fa-envelope"></i> Contact</a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">
+                    <i class="fa-solid fa-house"></i> Home
+                </a>
+
+                <a href="directory.html" class="active">
+                    <i class="fa-solid fa-users"></i> Directory
+                </a>
+
+                <a href="about.html">
+                    <i class="fa-solid fa-circle-info"></i> About
+                </a>
+
+                <a href="contact.html">
+                    <i class="fa-solid fa-envelope"></i> Contact
+                </a>
             </nav>
+
             <div class="nav-actions">
-                <button class="theme-toggle" id="themeToggle" title="Toggle Dark/Light Mode">
+
+                <button class="theme-toggle"
+                        id="themeToggle"
+                        aria-label="Toggle dark and light mode"
+                        title="Toggle Dark/Light Mode">
                     <i class="fas fa-moon"></i>
                 </button>
+
+                <button class="menu-toggle"
+                        id="menuToggle"
+                        aria-label="Open navigation menu">
+                    <i class="fas fa-bars"></i>
+                </button>
+
             </div>
         </div>
     </header>
 
-    <!-- Scrolling Image Banner -->
+
+    <!-- =========================================
+         HERO SECTION
+    ========================================= -->
+
+    <section class="hero">
+        <div class="hero-content">
+
+            <span class="hero-label">
+                <i class="fa-solid fa-graduation-cap"></i>
+                STUDENT INFORMATION PLATFORM
+            </span>
+
+            <h1>DMU IT Student Directory</h1>
+
+            <p>
+                Discover student profiles, connect with talented individuals,
+                and explore the Information Technology community of
+                Debre Markos University.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- =========================================
+         SCROLLING IMAGE BANNER
+    ========================================= -->
+
     <div class="banner-container">
+
         <div class="banner-track">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Tech Event">
-            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Coding">
-            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Team">
-            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Laptop">
-            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Hacking">
-            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Tech Event">
-            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Coding">
-            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Team">
-            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Laptop">
-            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80" class="banner-item" alt="Hacking">
+
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Students working together">
+
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Programming and coding">
+
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Technology team">
+
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Technology workspace">
+
+            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Professional teamwork">
+
+            <!-- Repeated images for continuous scrolling -->
+
+            <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Students working together">
+
+            <img src="https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Programming and coding">
+
+            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Technology team">
+
+            <img src="https://images.unsplash.com/photo-1504384308090-c894fdcc538d?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Technology workspace">
+
+            <img src="https://images.unsplash.com/photo-1573164713988-8665fc963095?auto=format&fit=crop&w=800&q=80"
+                 class="banner-item" alt="Professional teamwork">
+
         </div>
     </div>
 
-    <!-- Main Content -->
-    <div class="container">
-        <h1 class="page-title">የተማሪዎች ዝርዝር <span style="font-size: 1.4rem; opacity:0.7;">/ Student Directory</span></h1>
-        <div class="page-subtitle">የደብረ ማርቆስ ዩኒቨርሲቲ የአይቲ (IT) ተማሪዎች መረጃ ዝርዝር</div>
-        <div class="title-underline"></div>
 
-        <div class="search-box">
-            <i class="fas fa-search"></i>
-            <input type="text" id="searchInput" onkeyup="filterStudents()" placeholder="ተማሪ በስም ወይም በ ID ይፈልጉ / Search by name or ID...">
+    <!-- =========================================
+         MAIN DIRECTORY
+    ========================================= -->
+
+    <main class="container">
+
+        <div class="section-heading">
+
+            <h2>
+                የተማሪዎች ዝርዝር
+                <span style="font-size:0.65em; opacity:0.75;">
+                    / Student Directory
+                </span>
+            </h2>
+
+            <p>
+                የደብረ ማርቆስ ዩኒቨርሲቲ የአይቲ ተማሪዎች መረጃ ዝርዝር
+            </p>
+
+            <div class="title-underline"></div>
+
         </div>
 
-        <div class="student-grid" id="studentGrid"></div>
-    </div>
 
-    <!-- Profile Modal Structure -->
-    <div class="modal-overlay" id="profileModal">
+        <!-- Statistics -->
+
+        <div class="stats-container">
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-users"></i>
+                </div>
+
+                <div class="stat-info">
+                    <h3 id="totalStudents">2</h3>
+                    <p>Total Registered Profiles</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-laptop-code"></i>
+                </div>
+
+                <div class="stat-info">
+                    <h3>IT</h3>
+                    <p>Department</p>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon">
+                    <i class="fa-solid fa-building-columns"></i>
+                </div>
+
+                <div class="stat-info">
+                    <h3>DMU</h3>
+                    <p>University</p>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- Search -->
+
+        <div class="search-area">
+
+            <div class="search-box">
+
+                <i class="fas fa-search search-icon"></i>
+
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by student name, ID or email..."
+                    autocomplete="off"
+                    aria-label="Search student directory">
+
+                <button class="clear-search"
+                        id="clearSearch"
+                        aria-label="Clear search">
+                    <i class="fas fa-times"></i>
+                </button>
+
+            </div>
+
+            <p class="search-result" id="searchResult">
+                Showing all student profiles
+            </p>
+
+        </div>
+
+
+        <!-- Student Cards -->
+
+        <div class="student-grid" id="studentGrid">
+
+            <!-- JavaScript generates the cards -->
+
+            <div class="no-results" id="noResults">
+                <i class="fa-solid fa-user-slash"></i>
+                <h3>No Student Found</h3>
+                <p>Try another name, email address, or student ID.</p>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- =========================================
+         PROFILE MODAL
+    ========================================= -->
+
+    <div class="modal-overlay"
+         id="profileModal"
+         role="dialog"
+         aria-modal="true"
+         aria-label="Student profile details">
+
         <div class="modal-content">
+
             <div class="modal-header">
-                <div class="close-modal" onclick="closeModal()"><i class="fas fa-times"></i></div>
+
+                <button class="close-modal"
+                        id="closeModal"
+                        aria-label="Close profile">
+                    <i class="fas fa-times"></i>
+                </button>
+
             </div>
+
             <div class="modal-body" id="modalBody">
-                <!-- Populated by JS -->
+                <!-- Profile information generated by JavaScript -->
             </div>
+
         </div>
+
     </div>
 
-    <!-- Student Data & Render JavaScript -->
+
+    <!-- =========================================
+         FOOTER
+    ========================================= -->
+
+    <footer>
+
+        <div class="footer-container">
+
+            <div class="footer-col">
+
+                <h3>
+                    <i class="fa-solid fa-laptop-code"></i>
+                    DMU IT Hub
+                </h3>
+
+                <p>
+                    Debre Markos University IT Students Hub is a student
+                    directory platform designed to showcase student
+                    profiles and provide a professional way to connect
+                    with the IT community.
+                </p>
+
+                <div class="footer-socials">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook-f"></i>
+                    </a>
+
+                    <a href="#" aria-label="Telegram">
+                        <i class="fa-brands fa-telegram"></i>
+                    </a>
+
+                    <a href="#" aria-label="YouTube">
+                        <i class="fa-brands fa-youtube"></i>
+                    </a>
+
+                    <a href="#" aria-label="TikTok">
+                        <i class="fa-brands fa-tiktok"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>Quick Links</h4>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="index.html">Home</a>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="directory.html">Directory</a>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="about.html">About Us</a>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="contact.html">Contact</a>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>Resources</h4>
+
+                <ul>
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="#">IT Department</a>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="#">University Portal</a>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="#">Technology Resources</a>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-chevron-right"></i>
+                        <a href="#">Student Support</a>
+                    </li>
+                </ul>
+
+            </div>
+
+
+            <div class="footer-col">
+
+                <h4>Contact Information</h4>
+
+                <ul>
+
+                    <li>
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Debre Markos University, Ethiopia</span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-envelope"></i>
+                        <span>it.hub@dmu.edu.et</span>
+                    </li>
+
+                    <li>
+                        <i class="fa-solid fa-phone"></i>
+                        <span>+251 587 000000</span>
+                    </li>
+
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="footer-bottom">
+
+            <p>
+                &copy; <span id="currentYear"></span>
+                DMU IT Students Hub.
+                All Rights Reserved.
+            </p>
+
+            <p style="margin-top:6px;">
+                Designed for the DMU IT Student Community.
+            </p>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         JAVASCRIPT
+    ========================================= -->
+
     <script>
-        // 1. Array of Students
+
+        /* =====================================
+           1. STUDENT DATA
+        ===================================== */
+
         const students = [
-            { name: "Yekoye Ayzobel", id: "1638/16", img: "image/yekoye.jpg", email: "yekoeyayzobel2@gmail.com", icon: "fa-laptop-code", bio: "የመጀመሪያ ዓመት የአይቲ ተማሪ። ዌብ ልማት እና ዲዛይን ላይ ትኩረት ያደረገች።", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Tizazu Akemach", id: "2121/16", email: "tizazuakemach@gmail.com", icon: "fa-network-wired", bio: "የኔትወርክ እና የሳይበር ደህንነት ሙያተኛ።", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Kassahun Gebeyehu", id: "18000", email: "kassahungebeyehu@gmail.com", icon: "fa-database", bio: "የውሂብ ጎታ ባለሙያ እና የሶፍትዌር ልማተኛ።", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Abebe Bekele", id: "DMU/1001/16", email: "abebe.bekele@dmu.edu.et", icon: "fa-laptop-code", bio: "Full Stack Developer.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Tigist Haile", id: "DMU/1002/16", email: "tigist.haile@dmu.edu.et", icon: "fa-code", bio: "UI/UX Designer.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Yonas Girma", id: "DMU/1003/16", email: "yonas.girma@dmu.edu.et", icon: "fa-microchip", bio: "IoT Specialist.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Marta Assefa", id: "DMU/1004/16", email: "marta.assefa@dmu.edu.et", icon: "fa-network-wired", bio: "Network Engineer.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Dawit Tsegaye", id: "DMU/1005/16", email: "dawit.tsegaye@dmu.edu.et", icon: "fa-database", bio: "Data Analyst.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Selam Tariku", id: "DMU/1006/16", email: "selam.tariku@dmu.edu.et", icon: "fa-laptop-code", bio: "Software Engineer.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Bereket Simeneh", id: "DMU/1007/16", email: "bereket.simeneh@dmu.edu.et", icon: "fa-code", bio: "Python Developer.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Hanna Tesfaye", id: "DMU/1008/16", email: "hanna.tesfaye@dmu.edu.et", icon: "fa-microchip", bio: "AI Enthusiast.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Robel Solomon", id: "DMU/1009/16", email: "robel.solomon@dmu.edu.et", icon: "fa-network-wired", bio: "System Admin.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Liya Tariku", id: "DMU/1010/16", email: "liya.tariku@dmu.edu.et", icon: "fa-database", bio: "DB Admin.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Samuel Getachew", id: "DMU/1011/16", email: "samuel.getachew@dmu.edu.et", icon: "fa-laptop-code", bio: "Java Developer.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Eden Mengistu", id: "DMU/1012/16", email: "eden.mengistu@dmu.edu.et", icon: "fa-code", bio: "Front-end Dev.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Nathan Paulos", id: "DMU/1013/16", email: "nathan.paulos@dmu.edu.et", icon: "fa-microchip", bio: "Robotics.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Ruth Ayalew", id: "DMU/1014/16", email: "ruth.ayalew@dmu.edu.et", icon: "fa-network-wired", bio: "Cloud Computing.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Biruk Eshetu", id: "DMU/1015/16", email: "biruk.eshetu@dmu.edu.et", icon: "fa-database", bio: "Big Data.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Mahlet Tesfa", id: "DMU/1016/16", email: "mahlet.tesfa@dmu.edu.et", icon: "fa-laptop-code", bio: "App Developer.", github: "#", linkedin: "#", telegram: "#" },
-            { name: "Eyob Abebe", id: "DMU/1017/16", email: "eyob.abebe@dmu.edu.et", icon: "fa-code", bio: "C++ Expert.", github: "#", linkedin: "#", telegram: "#" }
+
+            {
+                name: "Yekoye Ayzobel",
+                id: "1638/16",
+                img: "image/yekoye.jpg",
+                email: "yekoeyayzobel2@gmail.com",
+                department: "Information Technology",
+                icon: "fa-laptop-code",
+
+                bio: "የመጀመሪያ ዓመት የአይቲ ተማሪ። ዌብ ልማት እና ዲዛይን ላይ ትኩረት ያደረገ።",
+
+                github: "",
+                linkedin: "",
+                telegram: ""
+            },
+
+            {
+                name: "Kassahun Gebeyehu",
+                id: "18000",
+                img: "image/kassahun.jpg",
+                email: "kassahungebeyehu@gmail.com",
+                department: "Information Technology",
+                icon: "fa-database",
+
+                bio: "የውሂብ ጎታ ባለሙያ እና የሶፍትዌር ልማተኛ።",
+
+                github: "",
+                linkedin: "",
+                telegram: ""
+            }
+
         ];
 
-        const studentGrid = document.getElementById('studentGrid');
-        const modal = document.getElementById('profileModal');
-        const modalBody = document.getElementById('modalBody');
 
-        // 2. Generate Image URL
-        function getImgUrl(student) {
-            if (student.img) return student.img;
-            return `https://ui-avatars.com/api/?name=${student.name.replace(/ /g, '+')}&background=0d3b66&color=fff&size=150`;
+        /* =====================================
+           2. DOM ELEMENTS
+        ===================================== */
+
+        const studentGrid = document.getElementById("studentGrid");
+
+        const searchInput = document.getElementById("searchInput");
+
+        const searchResult = document.getElementById("searchResult");
+
+        const clearSearch = document.getElementById("clearSearch");
+
+        const modal = document.getElementById("profileModal");
+
+        const modalBody = document.getElementById("modalBody");
+
+        const closeModalButton = document.getElementById("closeModal");
+
+        const themeToggle = document.getElementById("themeToggle");
+
+        const menuToggle = document.getElementById("menuToggle");
+
+        const mainNav = document.getElementById("mainNav");
+
+
+        /* =====================================
+           3. IMAGE FALLBACK
+        ===================================== */
+
+        function getAvatar(student) {
+
+            if (student.img) {
+                return student.img;
+            }
+
+            return "https://ui-avatars.com/api/?name="
+                + encodeURIComponent(student.name)
+                + "&background=0d3b66&color=fff&size=200";
         }
 
-        // 3. Render Cards
-        function renderStudents() {
-            let htmlContent = '';
-            students.forEach((student, index) => {
-                const avatarUrl = getImgUrl(student);
-                htmlContent += `
-                    <div class="student-card" onclick="openModal(${index})">
-                        <div class="card-header"></div>
-                        <img src="${avatarUrl}" alt="${student.name}" class="student-img" onerror="this.onerror=null;this.src='https://ui-avatars.com/api/?name=${student.name.replace(/ /g, '+')}&background=0d3b66&color=fff'">
-                        <div class="student-body">
-                            <h3 class="student-name">${student.name}</h3>
-                            <span class="student-id">ID: ${student.id}</span>
-                            <div class="student-info-list">
-                                <div class="info-row">
-                                    <i class="fas ${student.icon}"></i>
-                                    <span><strong>Dept:</strong> Information Tech (IT)</span>
-                                </div>
-                                <div class="info-row">
-                                    <i class="fas fa-envelope"></i>
-                                    <span>${student.email}</span>
-                                </div>
-                            </div>
-                        </div>
+
+        function imageFallback(image) {
+
+            image.onerror = null;
+
+            image.src = "https://ui-avatars.com/api/?name="
+                + encodeURIComponent(image.alt)
+                + "&background=0d3b66&color=fff&size=200";
+        }
+
+
+        /* =====================================
+           4. RENDER STUDENT CARDS
+        ===================================== */
+
+        function renderStudents(list = students) {
+
+            studentGrid.innerHTML = "";
+
+            document.getElementById("totalStudents").textContent =
+                students.length;
+
+            if (list.length === 0) {
+
+                studentGrid.innerHTML = `
+                    <div class="no-results" style="display:block;">
+                        <i class="fa-solid fa-user-slash"></i>
+                        <h3>No Student Found</h3>
+                        <p>Try another name, email address, or student ID.</p>
                     </div>
                 `;
+
+                return;
+            }
+
+            list.forEach((student) => {
+
+                const originalIndex = students.indexOf(student);
+
+                const card = document.createElement("article");
+
+                card.className = "student-card";
+
+                card.innerHTML = `
+
+                    <div class="card-header"></div>
+
+                    <img
+                        src="${getAvatar(student)}"
+                        alt="${student.name}"
+                        class="student-img"
+                        onerror="imageFallback(this)">
+
+                    <div class="student-body">
+
+                        <h3 class="student-name">
+                            ${student.name}
+                        </h3>
+
+                        <p class="student-role">
+                            IT Student
+                        </p>
+
+                        <span class="student-id">
+                            ID: ${student.id}
+                        </span>
+
+                        <div class="student-info-list">
+
+                            <div class="info-row">
+                                <i class="fas ${student.icon}"></i>
+                                <span>${student.department}</span>
+                            </div>
+
+                            <div class="info-row">
+                                <i class="fas fa-envelope"></i>
+                                <span>${student.email}</span>
+                            </div>
+
+                        </div>
+
+                        <button class="view-profile-btn" type="button">
+                            <i class="fa-solid fa-user"></i>
+                            View Full Profile
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+
+                    </div>
+                `;
+
+                card.addEventListener("click", () => {
+                    openModal(originalIndex);
+                });
+
+                studentGrid.appendChild(card);
+
             });
-            studentGrid.innerHTML = htmlContent;
+
         }
 
-        // 4. Open Modal Function (Portfolio, QR, Contact)
-        function openModal(index) {
-            const student = students[index];
-            const avatarUrl = getImgUrl(student);
-            // Using a free QR Code API
-            const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=150x150&data=${student.telegram !== '#' ? student.telegram : 'mailto:' + student.email}`;
 
-            // Sample Projects
-            const projects = [
-                { title: "E-commerce Platform", img: "https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?auto=format&fit=crop&w=400&q=80", link: "#" },
-                { title: "Student Management System", img: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=400&q=80", link: "#" }
+        /* =====================================
+           5. PROFILE MODAL
+        ===================================== */
+
+        function openModal(index) {
+
+            const student = students[index];
+
+            if (!student) return;
+
+            const avatarUrl = getAvatar(student);
+
+            const qrData = "mailto:" + student.email;
+
+            const qrUrl =
+                "https://api.qrserver.com/v1/create-qr-code/?size=150x150&data="
+                + encodeURIComponent(qrData);
+
+
+            // Only show social links when a real URL is provided.
+
+            const socialLinks = [
+
+                {
+                    url: student.github,
+                    icon: "fa-brands fa-github",
+                    label: "GitHub"
+                },
+
+                {
+                    url: student.linkedin,
+                    icon: "fa-brands fa-linkedin-in",
+                    label: "LinkedIn"
+                },
+
+                {
+                    url: student.telegram,
+                    icon: "fa-brands fa-telegram",
+                    label: "Telegram"
+                }
+
             ];
 
-            let projectsHtml = '';
-            projects.forEach(p => {
-                projectsHtml += `
-                    <div class="project-card">
-                        <img src="${p.img}" alt="${p.title}">
-                        <div class="project-info">
-                            <h4>${p.title}</h4>
-                            <a href="${p.link}" target="_blank">View Project <i class="fas fa-arrow-right"></i></a>
-                        </div>
-                    </div>
-                `;
-            });
+            const socialHtml = socialLinks
+                .filter(item => item.url && item.url.trim() !== "")
+                .map(item => `
+                    <a href="${item.url}"
+                       target="_blank"
+                       rel="noopener noreferrer"
+                       aria-label="${item.label}"
+                       title="${item.label}">
+                        <i class="${item.icon}"></i>
+                    </a>
+                `)
+                .join("");
+
 
             modalBody.innerHTML = `
+
                 <div class="modal-left">
-                    <img src="${avatarUrl}" alt="${student.name}" class="modal-img">
-                    <h2 class="modal-name">${student.name}</h2>
-                    <span class="modal-id">ID: ${student.id}</span>
+
+                    <img
+                        src="${avatarUrl}"
+                        alt="${student.name}"
+                        class="modal-img"
+                        onerror="imageFallback(this)">
+
+                    <h2 class="modal-name">
+                        ${student.name}
+                    </h2>
+
+                    <span class="modal-id">
+                        Student ID: ${student.id}
+                    </span>
+
+
+                    <div class="modal-contact">
+
+                        <p>
+                            <i class="fas fa-envelope"></i>
+                            <span>${student.email}</span>
+                        </p>
+
+                        <p>
+                            <i class="fas fa-building"></i>
+                            <span>${student.department}</span>
+                        </p>
+
+                    </div>
+
+
                     <div class="social-row">
-                        <a href="${student.github}" title="GitHub"><i class="fab fa-github"></i></a>
-                        <a href="${student.linkedin}" title="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                        <a href="${student.telegram}" title="Telegram"><i class="fab fa-telegram-plane"></i></a>
+                        ${socialHtml}
                     </div>
+
+
                     <div class="qr-box">
-                        <img src="${qrUrl}" alt="QR Code for ${student.name}">
-                        <p class="qr-text">Scan to Connect</p>
+
+                        <img
+                            src="${qrUrl}"
+                            alt="QR code for ${student.name}">
+
+                        <p class="qr-text">
+                            Scan to contact
+                        </p>
+
                     </div>
-                    <a href="mailto:${student.email}?subject=Job%20Opportunity%20/%20Collaboration" class="hire-btn">
-                        <i class="fas fa-handshake"></i> Hire / Contact Student
+
+
+                    <a
+                        href="mailto:${student.email}?subject=Professional%20Contact"
+                        class="hire-btn">
+
+                        <i class="fas fa-handshake"></i>
+                        Contact Student
+
                     </a>
+
                 </div>
+
+
                 <div class="modal-right">
-                    <h3 class="modal-section-title">About / Bio</h3>
-                    <p class="modal-bio">${student.bio}</p>
-                    
-                    <h3 class="modal-section-title">Portfolio Showcase</h3>
-                    <div class="projects-grid">
-                        ${projectsHtml}
+
+                    <h3 class="modal-section-title">
+                        <i class="fas fa-user-circle"></i>
+                        About Student
+                    </h3>
+
+                    <p class="modal-bio">
+                        ${student.bio}
+                    </p>
+
+
+                    <h3 class="modal-section-title">
+                        <i class="fas fa-folder-open"></i>
+                        Portfolio Showcase
+                    </h3>
+
+                    <div class="portfolio-placeholder">
+
+                        <i class="fas fa-laptop-code"></i>
+
+                        <h4>Portfolio Section</h4>
+
+                        <p>
+                            Student projects, achievements, and portfolio
+                            links can be added here when available.
+                        </p>
+
                     </div>
+
                 </div>
+
             `;
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden'; // Prevent background scroll
+
+
+            modal.classList.add("active");
+
+            document.body.style.overflow = "hidden";
+
+            closeModalButton.focus();
+
         }
+
+
+        /* =====================================
+           6. CLOSE MODAL
+        ===================================== */
 
         function closeModal() {
-            modal.classList.remove('active');
-            document.body.style.overflow = 'auto';
+
+            modal.classList.remove("active");
+
+            document.body.style.overflow = "auto";
+
         }
 
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) closeModal();
+
+        closeModalButton.addEventListener("click", closeModal);
+
+
+        modal.addEventListener("click", function(event) {
+
+            if (event.target === modal) {
+                closeModal();
+            }
+
         });
 
-        // 5. Live Search
+
+        document.addEventListener("keydown", function(event) {
+
+            if (event.key === "Escape" && modal.classList.contains("active")) {
+                closeModal();
+            }
+
+        });
+
+
+        /* =====================================
+           7. LIVE SEARCH
+        ===================================== */
+
         function filterStudents() {
-            let input = document.getElementById('searchInput').value.toLowerCase();
-            let cards = document.getElementsByClassName('student-card');
-            for (let i = 0; i < cards.length; i++) {
-                let cardText = cards[i].innerText.toLowerCase();
-                if (cardText.includes(input)) {
-                    cards[i].style.display = "";
-                } else {
-                    cards[i].style.display = "none";
-                }
-            }
-        }
 
-        // 6. Dark/Light Mode Toggle Logic
-        const themeToggle = document.getElementById('themeToggle');
-        const body = document.body;
+            const input = searchInput.value.trim().toLowerCase();
 
-        // Check Local Storage for Theme
-        if (localStorage.getItem('theme') === 'dark') {
-            body.classList.add('dark-mode');
-            themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-        }
+            const filteredStudents = students.filter(student => {
 
-        themeToggle.addEventListener('click', () => {
-            body.classList.toggle('dark-mode');
-            
-            if (body.classList.contains('dark-mode')) {
-                themeToggle.innerHTML = '<i class="fas fa-sun"></i>';
-                localStorage.setItem('theme', 'dark');
+                return (
+
+                    student.name.toLowerCase().includes(input) ||
+
+                    student.id.toLowerCase().includes(input) ||
+
+                    student.email.toLowerCase().includes(input) ||
+
+                    student.department.toLowerCase().includes(input)
+
+                );
+
+            });
+
+
+            renderStudents(filteredStudents);
+
+
+            if (input === "") {
+
+                searchResult.textContent =
+                    "Showing all student profiles";
+
             } else {
-                themeToggle.innerHTML = '<i class="fas fa-moon"></i>';
-                localStorage.setItem('theme', 'light');
+
+                searchResult.textContent =
+                    "Found " + filteredStudents.length +
+                    " student profile(s)";
+
             }
+
+
+            clearSearch.style.display =
+                input.length > 0 ? "block" : "none";
+
+        }
+
+
+        searchInput.addEventListener("input", filterStudents);
+
+
+        clearSearch.addEventListener("click", function() {
+
+            searchInput.value = "";
+
+            filterStudents();
+
+            searchInput.focus();
+
         });
 
-        // Initialize
-        renderStudents();
-    </script>
 
-    <!-- Professional Footer -->
-    <footer>
-        <div class="footer-container">
-            <div class="footer-col">
-                <h3><i class="fa-solid fa-laptop-code"></i> DMU IT Hub</h3>
-                <p>Debre Markos University IT Students Platform. A dedicated space to showcase talents, connect with peers, and explore professional opportunities.</p>
-                <div class="footer-socials">
-                    <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
-                    <a href="#"><i class="fa-brands fa-telegram"></i></a>
-                    <a href="#" style="background: #ff0000;"><i class="fa-brands fa-youtube"></i></a>
-                    <a href="#" style="background: #000000;"><i class="fa-brands fa-tiktok"></i></a>
-                </div>
-            </div>
-            <div class="footer-col">
-                <h4>Quick Links</h4>
-                <ul>
-                    <li><i class="fa-solid fa-chevron-right"></i> <a href="index.html">Home</a></li>
-                    <li><i class="fa-solid fa-chevron-right"></i> <a href="directory.html">Directory</a></li>
-                    <li><i class="fa-solid fa-chevron-right"></i> <a href="about.html">About Us</a></li>
-                    <li><i class="fa-solid fa-chevron-right"></i> <a href="contact.html">Contact</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Resources</h4>
-                <ul>
-                    <li><i class="fa-solid fa-chevron-right"></i> <a href="#">IT Department</a></li>
-                    <li><i class="fa-solid fa-chevron-right"></i> <a href="#">University Portal</a></li>
-                    <li><i class="fa-solid fa-chevron-right"></i> <a href="#">Tech Blog</a></li>
-                    <li><i class="fa-solid fa-chevron-right"></i> <a href="#">Support</a></li>
-                </ul>
-            </div>
-            <div class="footer-col">
-                <h4>Contact Info</h4>
-                <ul>
-                    <li><i class="fa-solid fa-location-dot"></i> Debre Markos University, Ethiopia</li>
-                    <li><i class="fa-solid fa-envelope"></i> it.hub@dmu.edu.et</li>
-                    <li><i class="fa-solid fa-phone"></i> +251 587 000000</li>
-                </ul>
-            </div>
-        </div>
-        <div class="footer-bottom">
-            <p>&copy; <?php echo date('Y'); ?> DMU IT Students Hub. Designed for Final Project. All Rights Reserved.</p>
-        </div>
-    </footer>
+        /* =====================================
+           8. DARK AND LIGHT MODE
+        ===================================== */
+
+        function updateThemeIcon() {
+
+            const isDark = document.body.classList.contains("dark-mode");
+
+            themeToggle.innerHTML = isDark
+                ? '<i class="fas fa-sun"></i>'
+                : '<i class="fas fa-moon"></i>';
+
+            themeToggle.setAttribute(
+                "aria-label",
+                isDark ? "Switch to light mode" : "Switch to dark mode"
+            );
+
+        }
+
+
+        // Load saved theme preference.
+
+        try {
+
+            if (localStorage.getItem("dmu-theme") === "dark") {
+                document.body.classList.add("dark-mode");
+            }
+
+        } catch (error) {
+
+            console.warn("Theme preference could not be loaded.");
+
+        }
+
+
+        updateThemeIcon();
+
+
+        themeToggle.addEventListener("click", function() {
+
+            document.body.classList.toggle("dark-mode");
+
+            const currentTheme =
+                document.body.classList.contains("dark-mode")
+                    ? "dark"
+                    : "light";
+
+            try {
+
+                localStorage.setItem("dmu-theme", currentTheme);
+
+            } catch (error) {
+
+                console.warn("Theme preference could not be saved.");
+
+            }
+
+            updateThemeIcon();
+
+        });
+
+
+        /* =====================================
+           9. MOBILE NAVIGATION
+        ===================================== */
+
+        menuToggle.addEventListener("click", function() {
+
+            mainNav.classList.toggle("show");
+
+            const isOpen = mainNav.classList.contains("show");
+
+            menuToggle.innerHTML = isOpen
+                ? '<i class="fas fa-times"></i>'
+                : '<i class="fas fa-bars"></i>';
+
+        });
+
+
+        // Close mobile navigation after clicking a link.
+
+        document.querySelectorAll(".main-nav a").forEach(link => {
+
+            link.addEventListener("click", function() {
+
+                mainNav.classList.remove("show");
+
+                menuToggle.innerHTML = '<i class="fas fa-bars"></i>';
+
+            });
+
+        });
+
+
+        /* =====================================
+           10. CURRENT YEAR
+        ===================================== */
+
+        document.getElementById("currentYear").textContent =
+            new Date().getFullYear();
+
+
+        /* =====================================
+           11. INITIALIZE WEBSITE
+        ===================================== */
+
+        renderStudents();
+
+    </script>
 
 </body>
 </html>
